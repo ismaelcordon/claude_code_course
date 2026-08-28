@@ -12,8 +12,8 @@ from typing import Iterator
 import pytest
 from fastapi.testclient import TestClient
 
-from src.database import get_db, init_db
-from src.main import app
+from api_rest.database import get_db, init_db
+from api_rest.main import app
 
 
 @pytest.fixture()

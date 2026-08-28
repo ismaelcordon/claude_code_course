@@ -1,7 +1,7 @@
 [tool.poetry]
 name = "com.ismaelcordon.todolist_apirest"
 version = "0.1.0"
-description = "A simple REST API for managing a to-do list, built with FastAPI and SQLite (raw sqlite3, no ORM)."
+description = "A to-do list REST API (FastAPI + sqlite3, no ORM) with a Streamlit web interface."
 authors = ["Ismael Cordón Domínguez <icdominguez.dev@gmail.com>"]
 package-mode = false
 
@@ -9,6 +9,8 @@ package-mode = false
 python = "^3.11"
 fastapi = "^0.115.0"
 uvicorn = {extras = ["standard"], version = "^0.32.0"}
+streamlit = "^1.38.0"
+requests = "^2.32.0"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.3.0"
