@@ -7,6 +7,30 @@ import utils
 
 st.set_page_config(page_title="Todo List", page_icon="✅", layout="centered")
 
+st.markdown(
+    """
+    <style>
+    /* Comfortable touch targets on phones/tablets (Apple/Material ~44px minimum) */
+    div[data-testid="stButton"] button,
+    div[data-testid="stFormSubmitButton"] button,
+    div[data-testid="stPopover"] button {
+        min-height: 44px;
+        min-width: 44px;
+        font-size: 1rem;
+    }
+    /* Never let a narrow viewport force horizontal scrolling */
+    html, body {
+        overflow-x: hidden;
+    }
+    /* Breathing room between stacked columns once they wrap on small screens */
+    div[data-testid="stHorizontalBlock"] > div[data-testid="column"] {
+        padding-bottom: 0.35rem;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 if "confirm_delete_id" not in st.session_state:
     st.session_state.confirm_delete_id = None
 

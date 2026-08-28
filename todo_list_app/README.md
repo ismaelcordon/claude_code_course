@@ -25,6 +25,7 @@ A simple, well-tested to-do list application: a **FastAPI** + **SQLite** REST AP
 - A **🗑️ delete** icon button next to every task — asks for confirmation ("Yes, delete" / "Cancel") before removing it.
 - A numeric summary (Total / 🟡 Pending / 🟢 Done) that updates after every action.
 - All interface text is in English; icon-first buttons are used wherever a label isn't strictly needed, following a minimalist style.
+- **Fully responsive**: columns and task cards reflow into a single column on narrow screens, every button meets the ~44px minimum touch-target size, and the Streamlit toolbar is hidden for a cleaner header — verified down to a 320px-wide phone, through tablet widths, up to desktop.
 
 ## Project structure
 
@@ -32,6 +33,8 @@ A simple, well-tested to-do list application: a **FastAPI** + **SQLite** REST AP
 todo_list_app/
 ├── pyproject.toml
 ├── poetry.toml
+├── .streamlit/
+│   └── config.toml        # Minimal toolbar, no usage-stats prompt
 ├── api_rest/
 │   ├── main.py           # FastAPI app instance, lifespan, router registration
 │   ├── models.py         # Domain model (Todo dataclass) and TodoStatus enum
@@ -147,6 +150,8 @@ The web interface calls the API over HTTP, so **start the API first**, then the 
    The webapp opens at `http://127.0.0.1:8501`. If the API isn't reachable, the page shows an error with the exact command to start it.
 
    By default the webapp talks to `http://127.0.0.1:8000`; override this with the `TODO_API_BASE_URL` environment variable if the API runs elsewhere.
+
+   The layout is responsive, so the same URL works from a phone or tablet on the same network — just replace `127.0.0.1` with your machine's local IP (e.g. `http://192.168.1.23:8501`).
 
 ### Run the tests
 
