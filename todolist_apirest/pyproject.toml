@@ -1,0 +1,19 @@
+[tool.poetry]
+name = "com.ismaelcordon.todolist_apirest"
+version = "0.1.0"
+description = "A simple REST API for managing a to-do list, built with FastAPI and SQLite (raw sqlite3, no ORM)."
+authors = ["Ismael Cordón Domínguez <icdominguez.dev@gmail.com>"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.115.0"
+uvicorn = {extras = ["standard"], version = "^0.32.0"}
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.0"
+httpx = "^0.27.0"
+
+[build-system]
+requires = ["poetry-core>=2.0.0"]
+build-backend = "poetry.core.masonry.api"
